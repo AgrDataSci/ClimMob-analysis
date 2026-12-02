@@ -1,3 +1,10 @@
+ClimMob-analysis (development version)
+=========================
+
+### Changed
+
+* Sam Dumble (Stats4SD) is credited in the README and in the code of `multcompPL()` and `pl_anova()`. He wrote ClimmobReport, the first automated ClimMob report, in 2019, and both functions still follow his code.
+
 ClimMob-analysis v4.1.0 (2026-11-19)
 =========================
 
