@@ -137,3 +137,4 @@ The DOI is permanent and always resolves to the latest release. `CITATION.cff` h
 -   License: [MIT](https://github.com/AgrDataSci/ClimMob-analysis/blob/master/LICENSE). Code, report templates and documentation are all under MIT
 -   The [Tricot user guide](https://hdl.handle.net/10568/109942) presents the experimental approach used by the ClimMob platform
 -   The [ClimMob](https://climmob.net/) platform is a free online software for experimental trials with the tricot citizen-science approach
+-   The workflow grew out of ClimmobReport, the first automated ClimMob report, written in 2019 by Sam Dumble (Statistics for Sustainable Development, Stats4SD). `multcompPL()` and `pl_anova()` still follow his code

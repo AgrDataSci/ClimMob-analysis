@@ -48,6 +48,8 @@ force_pseudo_rank = function(x, seed = 1L) {
 
 }
 
+# Original code by Sam Dumble (Stats4SD), written in 2019 for the first
+# automated ClimMob reports (ClimmobReport).
 #' Analysis of deviance of a PlackettLuce model against the null model
 #'
 #' @param model an object of class PlackettLuce
@@ -94,6 +96,8 @@ network = function(object, ...) {
 
 }
 
+# Original code by Sam Dumble (Stats4SD), written in 2019 for the first
+# automated ClimMob reports (ClimmobReport).
 #' Multiple comparisons of a PlackettLuce model, with group letters
 multcompPL = function(mod, items = NULL, threshold = 0.05, adjust = "none", ...) {
 
