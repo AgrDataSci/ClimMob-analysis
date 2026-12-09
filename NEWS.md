@@ -3,6 +3,7 @@ ClimMob-analysis (development version)
 
 ### Changed
 
+* New layout for the reliability chart, taken from the gosset vignette on gari and eba consumer testing. Each item is a point at its probability of being preferred over the check, with bars of one quasi standard error and a line at 0.5, where item and check are equally likely to win. Items are sorted by their reliability in the reference trait, and each trait has its own panel, with the reference trait first. The bars replace the old chart of "improvement" (reliability / 0.5 - 1), which hid the uncertainty. The report text now reads values against 0.5, in the six languages. `reliability-data.csv` keeps the same columns, sorted by trait and item.
 * Sam Dumble (Stats4SD) is credited in the README and in the code of `multcompPL()` and `pl_anova()`. He wrote ClimmobReport, the first automated ClimMob report, in 2019, and both functions still follow his code.
 
 ClimMob-analysis v4.1.0 (2026-11-19)

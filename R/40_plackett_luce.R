@@ -118,10 +118,22 @@ make_netwinning_table = function(R, rank_dat) {
 #' Reliability, the probability of outperforming each check
 #'
 #' The data for all checks is returned (previous versions kept only
-#' the last check), with a column "check".
+#' the last check), with a column "check". The plot follows the layout
+#' of the gosset vignette on gari and eba consumer testing: one point
+#' per item with the probability of being preferred over the check,
+#' bars of one quasi standard error and a line at 0.5, where the item
+#' and the check are equally likely to win. Items are sorted by their
+#' reliability in the reference trait, and each trait has its own panel.
+#'
+#' @examples
+#' \dontrun{
+#' rel = make_reliability(res$models, res$rank_dat)
+#' rel$reliability_plot[[1]]
+#' }
 make_reliability = function(mod, rank_dat) {
 
   trait_names = rank_dat$trait_names
+  ref_trait = trait_names[rank_dat$reference_trait_index %||% length(trait_names)]
   reliability_data = data.frame()
   reliability_plot = list()
 
@@ -133,22 +145,41 @@ make_reliability = function(mod, rank_dat) {
       r
     }))
 
-    rel$trait = factor(rel$trait, levels = trait_names)
-    rel$improvement = round(rel$reliability / 0.5 - 1, 2)
-    rel = rel[order(rel$improvement), ]
-    rel$item = factor(rel$item, levels = unique(rel$item))
     rel = rel[!rel$item %in% check, ]
+    rel$improvement = round(rel$reliability / 0.5 - 1, 2)
     rel$check = check
+
+    # reference trait first, items sorted by their reliability in it
+    trait_levels = c(ref_trait, setdiff(trait_names, ref_trait))
+    rel$trait = factor(rel$trait, levels = trait_levels)
+    ord = rel[rel$trait == ref_trait, ]
+    item_levels = unique(c(as.character(ord$item[order(ord$reliability)]),
+                           as.character(rel$item)))
+    rel$item = factor(rel$item, levels = item_levels)
+    rel = rel[order(rel$trait, rel$item), ]
+    rownames(rel) = NULL
 
     reliability_data = rbind(reliability_data, rel)
 
+    # bars of one quasi standard error, kept between 0 and 1
+    pdat = rel
+    se = pdat$reliabilitySE
+    se[is.na(se)] = 0
+    pdat$lower = pmax(pdat$reliability - se, 0)
+    pdat$upper = pmin(pdat$reliability + se, 1)
+
     reliability_plot[[length(reliability_plot) + 1]] =
-      ggplot(data = rel, aes(x = improvement, y = trait, fill = "white")) +
-      geom_bar(stat = "identity", width = 0.7, position = "dodge", show.legend = FALSE) +
-      scale_fill_manual(values = pal_one("mid")) +
-      facet_wrap(~ item, strip.position = "bottom") +
-      geom_vline(xintercept = 0, colour = "grey40", linewidth = 1) +
-      theme_classic() +
+      ggplot(data = pdat, aes(x = reliability, y = item)) +
+      geom_vline(xintercept = 0.5, colour = "grey40", linewidth = 0.8) +
+      geom_errorbar(aes(xmin = lower, xmax = upper),
+                    width = 0.2, colour = "grey40", orientation = "y") +
+      geom_point(size = 2.5, colour = pal_one("dark")) +
+      facet_wrap(~ trait, labeller = label_wrap_gen(width = 25)) +
+      scale_x_continuous(limits = c(0, 1), breaks = c(0, 0.5, 1), labels = c("0", "0.5", "1")) +
+      theme_bw() +
+      theme(panel.grid.minor = element_blank(),
+            strip.background = element_blank(),
+            strip.text = element_text(face = "bold", size = 9)) +
       labs(x = tr("lab_prob_outperform", check = check), y = "")
 
   }

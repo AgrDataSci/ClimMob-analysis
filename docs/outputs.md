@@ -26,7 +26,7 @@ Figures are vector PDF files. Tables are CSV files in UTF-8.
 | `participation-map.pdf` | Trial plots by whether the participant answered the latest data collection moment with answers. |
 | `data-value.pdf`, `data-value.csv` | Expected accuracy of the ranking of the reference trait by number of participants who answer (see below). |
 | **`worth-map.pdf`** | Log-worth of every item in every trait. |
-| **`reliability<k>.pdf`**, **`reliability-data.csv`** | Probability of outperforming check number k. The table has a column `check`. |
+| **`reliability<k>.pdf`**, **`reliability-data.csv`** | Probability of outperforming check number k, one panel per trait, with bars of one quasi standard error and a line at 0.5. The table has the columns `item`, `reliability`, `reliabilitySE`, `worth`, `Zvalue`, `Pr(>|z|)`, `trait`, `improvement` (reliability / 0.5 - 1) and `check`. |
 | **`netwinning-data.csv`** | Favourability of every item in every trait (see below). |
 | **`plackettluce-tree.pdf`** | Plackett-Luce tree, when covariates split the data. |
 | **`plackettluce-tree-nodes-map.pdf`**, **`plackettluce-tree-splits.csv`** | Trial plots by node of the tree with the split distributions, and the split variables and thresholds. |
