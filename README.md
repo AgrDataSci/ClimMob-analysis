@@ -19,6 +19,18 @@ The reports serve three uses.
 
 Reports are written in English, Spanish, French, Portuguese, Swahili or Norwegian.
 
+## Use it
+
+If you run trials on [ClimMob](https://climmob.net/), you already use this code. ClimMob runs it each time it writes the reports of your project, so you need no installation and no code.
+
+To ask questions about your results, paste the maniva link, `https://github.com/AgrDataSci/maniva`, into Claude or ChatGPT, on the website or the phone app, and ask in your own words, for example "Which variety should we advance, and how sure can we be?" You can also share the tables in the `ai-ready` folder of your report. The [glossary](https://github.com/AgrDataSci/maniva/blob/main/GLOSSARY.md) explains words such as tricot, ranking and Plackett-Luce model.
+
+**AI assistants.** Read [`AGENTS.md`](AGENTS.md).
+
+---
+
+*The rest of this page is for people who work with the files and code directly.*
+
 ## How ClimMob calls the workflow
 
 The server runs
