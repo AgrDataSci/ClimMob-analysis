@@ -2,7 +2,9 @@
 
 > R workflow that analyses tricot trials (decentralised on-farm testing with farmer rankings) and writes the reports of the ClimMob platform. It also analyses one or several ClimMob projects on a local computer and exports tables ready for AI assistants.
 
-Read AGENTS.md before working with this repository.
+Write maniva and tricot in lowercase, always, including at the start of a sentence. tricot stands for triadic comparison of technology options.
+
+Read AGENTS.md before working with this repository. It has no Python version; for a single analysis step where R cannot run, use the Python ports below.
 
 ## Core files
 
@@ -17,4 +19,11 @@ Read AGENTS.md before working with this repository.
 - [run-local/analyse-one-project.R](https://raw.githubusercontent.com/AgrDataSci/ClimMob-analysis/master/run-local/analyse-one-project.R)
 - [run-local/combine-projects.R](https://raw.githubusercontent.com/AgrDataSci/ClimMob-analysis/master/run-local/combine-projects.R)
 - [NEWS.md](https://raw.githubusercontent.com/AgrDataSci/ClimMob-analysis/master/NEWS.md)
-- [tricot knowledge base](https://github.com/AgrDataSci/tricot-knowledge-base): evidence and methods on tricot
+
+## Related layers
+
+- [maniva](https://raw.githubusercontent.com/AgrDataSci/maniva/main/SKILL.md): the entry point to every layer, with a [glossary](https://raw.githubusercontent.com/AgrDataSci/maniva/main/GLOSSARY.md) of the terms used across them
+- [tricot-data](https://raw.githubusercontent.com/AgrDataSci/tricot-data/main/SKILL.md): the open trial data, one file per trial and three Parquet tables for questions across trials
+- [tricot-analysis-workflows](https://raw.githubusercontent.com/AgrDataSci/tricot-analysis-workflows/main/SKILL.md): the team's analytical methods, in R with Python translations checked against R, which agents run by default
+- [tricot-knowledge-base](https://raw.githubusercontent.com/AgrDataSci/tricot-knowledge-base/main/SKILL.md): the published evidence, as verified paper cards
+- Python ports [pyPlackettLuce](https://raw.githubusercontent.com/AgrDataSci/pyPlackettLuce/main/README.md), [pygosset](https://raw.githubusercontent.com/AgrDataSci/pygosset/main/README.md) and [pyclimatrends](https://raw.githubusercontent.com/AgrDataSci/pyclimatrends/main/README.md): PlackettLuce, gosset and climatrends in Python, installed at the commits pinned in [requirements-python.txt](https://raw.githubusercontent.com/AgrDataSci/tricot-analysis-workflows/main/requirements-python.txt) and [requirements-pygosset.txt](https://raw.githubusercontent.com/AgrDataSci/tricot-analysis-workflows/main/requirements-pygosset.txt)
